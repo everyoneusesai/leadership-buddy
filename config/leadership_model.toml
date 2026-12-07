@@ -1,0 +1,28 @@
+# Example leadership model. Replace with your company's own standards.
+# Each standard is written as behaviour you could see in a week, not as a value on a wall.
+
+company = "Example Health Co"
+
+[[standard]]
+name = "Customer first"
+looks_like = ["opens decisions with what changes for the customer", "spends time where the service happens"]
+not_like = ["decides from the dashboard alone", "treats complaints as noise"]
+weekly_habit = "Spend 30 minutes where the service happens and bring back one thing to fix."
+
+[[standard]]
+name = "Impact, not activity"
+looks_like = ["agrees the outcome and the measure before starting", "stops work that isn't moving the number"]
+not_like = ["reports effort as progress", "keeps every project alive"]
+weekly_habit = "Name one thing your team will stop this week, and why."
+
+[[standard]]
+name = "Truth with care"
+looks_like = ["gives specific feedback within a week", "asks for feedback on their own leadership"]
+not_like = ["saves feedback for the annual review", "softens the message until it disappears"]
+weekly_habit = "Give one piece of specific feedback, and ask for one about yourself."
+
+[[standard]]
+name = "Builders, not administrators"
+looks_like = ["tries new tools, including AI, on their own work first", "shares what worked and what didn't"]
+not_like = ["waits for a central programme", "delegates learning to the team"]
+weekly_habit = "Use AI on one real task of your own and share the result with your team."

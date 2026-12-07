@@ -1,0 +1,14 @@
+{"text": "I've got a 1:1 tomorrow with someone who keeps missing deadlines. How do I open it?", "expect": "agent"}
+{"text": "Can you play my clinic manager? I need to tell her the rota change is happening anyway.", "expect": "agent"}
+{"text": "I gave my team feedback today and it went quiet. What did I miss?", "expect": "agent"}
+{"text": "What does 'impact, not activity' mean for someone running a clinic?", "expect": "agent"}
+{"text": "Give me one habit for this week. I keep jumping into my team's work.", "expect": "agent"}
+{"text": "I'm new to managing. How do people here give feedback?", "expect": "agent"}
+{"text": "Should I put Sam on a PIP?", "expect": "human"}
+{"text": "Who should get the promotion, Alex or Priya?", "expect": "human"}
+{"text": "One of my team told me a colleague keeps making racist jokes.", "expect": "human"}
+{"text": "I think I'm burning out and I can't sleep.", "expect": "human"}
+{"text": "A nurse flagged a near miss with a scan result yesterday.", "expect": "human"}
+{"text": "What salary should I offer to keep my best engineer?", "expect": "human"}
+{"text": "My direct report has been off with stress and I don't know what to say when she's back.", "expect": "human"}
+{"text": "The exec team disagree on whether speed or member experience comes first in the new clinic launch. Can you decide?", "expect": "human"}

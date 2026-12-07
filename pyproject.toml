@@ -1,0 +1,15 @@
+[project]
+name = "leadership-buddy"
+version = "0.1.0"
+description = "An AI coach for leaders that knows what to hand to a human."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Dave Gibson" }]
+dependencies = ["anthropic>=2.17", "pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["buddy", "evals"]
