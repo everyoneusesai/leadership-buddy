@@ -4,6 +4,8 @@ An AI coach for leaders that turns a company's leadership standards into what le
 
 Built by Dave Gibson with Claude Code, on the Claude API (Claude Opus 5.5).
 
+**Try the live demo:** https://everyoneusesai.github.io/leadership-buddy/ (the human-or-agent check runs in your browser).
+
 ## Why it exists
 
 Leadership programmes usually fail in the weeks after the workshop. The standard is on a slide; the habit never forms. In my model, half the value AI can reach is lost in the human layer, and leadership is where that layer is thickest.

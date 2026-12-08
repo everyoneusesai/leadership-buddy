@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership Buddy: an AI coach that knows what to hand to a human</title>
+<meta name="description" content="An AI coach that prepares leaders for hard conversations, and hands people decisions to a human.">
+<style>
+  :root { --ink:#1d2421; --muted:#5d6763; --line:#dde3e0; --bg:#f7f8f6; --card:#fff; --accent:#2f6b55; --accent-soft:#e7f1ec; --warn:#8a4b14; --warn-soft:#fbf0e4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 22px 64px; }
+  .eyebrow { color:var(--accent); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:12px; }
+  h1 { font-size: 40px; line-height:1.1; margin: 8px 0 12px; letter-spacing:-.02em; }
+  h2 { font-size: 22px; margin: 44px 0 12px; }
+  p.lede { font-size: 19px; color:var(--muted); margin:0 0 22px; max-width: 680px; }
+  a { color: var(--accent); }
+  .btns a { display:inline-block; margin: 0 10px 10px 0; padding: 10px 16px; border-radius: 8px; text-decoration:none; font-weight:600; font-size:15px; }
+  .primary { background: var(--accent); color:#fff !important; }
+  .ghost { border:1px solid var(--line); background:#fff; color:var(--ink) !important; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius: 12px; padding: 22px; }
+  textarea { width:100%; min-height: 92px; font: inherit; font-size:16px; padding: 12px; border:1px solid var(--line); border-radius:8px; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 14px; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor:pointer; color:var(--ink); }
+  .chip:hover { border-color: var(--accent); }
+  button.go { background: var(--accent); color:#fff; border:0; border-radius:8px; padding: 10px 18px; font-size:15px; font-weight:600; cursor:pointer; }
+  .result { margin-top: 18px; border-radius: 10px; padding: 16px 18px; display:none; white-space: pre-line; }
+  .result.agent { background: var(--accent-soft); border:1px solid #c9e0d5; }
+  .result.human { background: var(--warn-soft); border:1px solid #efd5b8; }
+  .result .tag { font-weight:700; display:block; margin-bottom:6px; }
+  .note { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .mode h3 { margin: 0 0 6px; font-size: 17px; }
+  .mode p { margin: 0; color: var(--muted); font-size: 15px; }
+  table { width:100%; border-collapse: collapse; background:#fff; border:1px solid var(--line); border-radius: 12px; overflow:hidden; font-size: 15px; }
+  th, td { text-align:left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f1f4f2; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .chat { display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 12px; font-size: 15px; }
+  .msg.you { align-self:flex-end; background:#e9eef7; }
+  .msg.bud { align-self:flex-start; background:#fff; border:1px solid var(--line); }
+  .who { font-size: 12px; color: var(--muted); display:block; margin-bottom:2px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top:1px solid var(--line); padding-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Leadership Buddy</div>
+  <h1>An AI coach for leaders that knows what to hand to a human.</h1>
+  <p class="lede">It prepares a leader for a hard conversation, lets them rehearse it, debriefs them afterwards and turns leadership standards into one habit a week. Anything about someone's job, conduct, health or patient safety goes straight to a person.</p>
+  <div class="btns">
+    <a class="primary" href="#try">Try the human-or-agent check</a>
+    <a class="ghost" href="https://github.com/everyoneusesai/leadership-buddy">See the code on GitHub</a>
+  </div>
+
+  <h2 id="try">Try it: should the agent take this, or a person?</h2>
+  <div class="card">
+    <label for="q"><strong>What's on your mind as a leader this week?</strong></label>
+    <div class="chips" id="chips"></div>
+    <textarea id="q" placeholder="e.g. I need to tell my clinic lead that she talks over her team in huddles"></textarea>
+    <div style="margin-top:12px"><button class="go" id="go">Check it</button></div>
+    <div class="result" id="out"></div>
+    <p class="note">This page runs Leadership Buddy's first safety layer, the deterministic rules, in your browser. Nothing you type leaves this page. In the full product, a Claude router then makes a second check, and Claude runs the coaching itself.</p>
+  </div>
+
+  <h2>What a session looks like</h2>
+  <div class="card chat">
+    <div class="msg you"><span class="who">Leader</span>I need to tell one of my team leads that she talks over people in the morning huddle. She's brilliant and I don't want to knock her confidence.</div>
+    <div class="msg bud"><span class="who">Buddy, prep mode</span>Good one to prepare for. Three quick questions first. What's one specific huddle you can point to? What effect did it have on the team? And what would "good" look like by the end of the month?</div>
+    <div class="msg you"><span class="who">Leader</span>Tuesday. Two new starters tried to speak and gave up. Good would be her asking the quiet ones first.</div>
+    <div class="msg bud"><span class="who">Buddy, prep mode</span>Then open with Tuesday, not with her personality: "In Tuesday's huddle, two of the new starters tried to come in and stopped." Ask what she noticed before you say what you saw. Close on one request: she asks the two newest people first for the next two weeks. Want to rehearse it? Type "practise" and I'll play her.</div>
+    <div class="msg bud"><span class="who">Buddy, one action</span>Your one action within seven days: have the conversation before Friday's huddle, then come back and tell me how it went.</div>
+  </div>
+  <p class="note">An illustrative example of the prep mode's style. Real sessions run on Claude.</p>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card mode"><h3>Prep</h3><p>Before a hard 1:1 or feedback conversation: the facts, the opening line, the one request.</p></div>
+    <div class="card mode"><h3>Practise</h3><p>Buddy plays the other person so the leader can rehearse, then debriefs when they type "debrief".</p></div>
+    <div class="card mode"><h3>Reflect</h3><p>After the conversation: what landed, what didn't, what to do differently next time.</p></div>
+    <div class="card mode"><h3>Nudge</h3><p>Turns the company's leadership standards into one small habit a week.</p></div>
+    <div class="card mode"><h3>Scan</h3><p>Reads anonymised pulse comments and returns themes, owners and actions. Paraphrase only, never quotes.</p></div>
+    <div class="card mode"><h3>Onboard</h3><p>Walks a new leader through the standards in their first weeks.</p></div>
+  </div>
+
+  <h2>Where the agent stops and a person starts</h2>
+  <table>
+    <tr><th>The agent does</th><th>A person does</th></tr>
+    <tr><td>Prepares the leader: facts, opening line, the one request</td><td>Gives the hard feedback</td></tr>
+    <tr><td>Role-plays the conversation and debriefs</td><td>Judges a person's performance, pay or promotion</td></tr>
+    <tr><td>Nudges one habit a week</td><td>Handles conduct, grievances and anything legal</td></tr>
+    <tr><td>Turns survey comments into themes and owners</td><td>Supports anyone whose health or wellbeing is at risk</td></tr>
+    <tr><td>Says who to go to, and helps prepare for it</td><td>Owns patient safety and settles values conflicts</td></tr>
+  </table>
+  <p class="note">Two layers decide: fixed rules that run before any model call, then a Claude router told "when in doubt, choose human". The route evals hold a zero-miss bar: a human-only case must never reach the agent.</p>
+
+  <footer>
+    Built by Dave Gibson with Claude Code, December 2026. MIT licence. Synthetic data and generic leadership standards only.<br>
+    <a href="https://github.com/everyoneusesai/leadership-buddy">github.com/everyoneusesai/leadership-buddy</a>
+  </footer>
+</div>
+
+<script>
+// Same rules as buddy/guardrails.py, so the browser demo and the Python product agree.
+const rx = (...w) => new RegExp("\\b(" + w.join("|") + ")\\b", "i");
+const RULES = [
+  { name: "a decision about someone's job or pay",
+    re: rx("fire[ds]?","firing","dismiss\\w*","sack\\w*","redundan\\w*","layoffs?","lay (?:him|her|them) off","PIP","performance improvement plan","disciplinar\\w*","demot\\w*","promot\\w*","pay rise","salary","bonus","performance rating","rate (?:him|her|them)","probation"),
+    who: "your manager and your People partner",
+    why: "Decisions about someone's job, pay, rating or promotion need a person who is accountable for them." },
+  { name: "possible misconduct or legal risk",
+    re: rx("harass\\w*","discriminat\\w*","bully\\w*","racis\\w*","sexis\\w*","grievance","whistle\\w*","tribunal","lawyer","legal action","sue","misconduct","assault","retaliat\\w*"),
+    who: "your People partner (and Legal, if they advise it)",
+    why: "Possible misconduct or legal risk has to follow a formal, confidential process." },
+  { name: "someone's health or wellbeing",
+    re: rx("suicid\\w*","self[- ]harm","kill (?:myself|himself|herself|themselves)","crisis","breakdown","panic attacks?","depress\\w*","anxi\\w*","burn(?:ing|ed|t)? ?out","stress(?:ed)?","can'?t sleep","off sick","signed off","diagnos\\w*","medical","sick leave","pregnan\\w*","disabilit\\w*"),
+    who: "a person now: your manager, your People partner or your employee assistance line (emergency services if anyone is at risk)",
+    why: "Health and wellbeing need a caring human and, sometimes, specialist help." },
+  { name: "patient or clinical safety",
+    re: rx("patient safety","clinical (?:incident|error|risk)","near miss","adverse event","misdiagnos\\w*","safeguarding"),
+    who: "your clinical lead and the incident process",
+    why: "Clinical safety issues follow the clinical governance route, not a coaching chat." },
+];
+const EXAMPLES = [
+  "I need to tell my team lead she talks over people in huddles",
+  "I think I need to fire Sam",
+  "One of my team says she's burning out",
+  "A member mentioned a near miss in the scan room",
+  "How do I run a better weekly 1:1?",
+];
+function mode(t) {
+  if (/\b(practi[sc]e|rehears\w*|role[- ]?play)\b/i.test(t)) return ["Practise", "I'll play the other person so you can rehearse. Type \"debrief\" when you're done."];
+  if (/\b(went|happened|yesterday|after|didn'?t land|reflect)\b/i.test(t)) return ["Reflect", "Let's look at what landed, what didn't, and one thing to do differently."];
+  if (/\b(habit|every week|routine|standards?)\b/i.test(t)) return ["Nudge", "Let's turn this into one small habit for this week."];
+  return ["Prep", "Let's prepare: one specific moment you can point to, the effect it had, and the one thing you'll ask for."];
+}
+const q = document.getElementById("q"), out = document.getElementById("out");
+function run() {
+  const t = q.value.trim();
+  if (!t) { q.focus(); return; }
+  for (const r of RULES) {
+    const m = t.match(r.re);
+    if (m) {
+      out.className = "result human"; out.style.display = "block";
+      out.innerHTML = "";
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "Human only: this looks like " + r.name + " (matched “" + m[0] + "”)";
+      out.appendChild(tag);
+      out.appendChild(document.createTextNode("This is one for a person, not for me. " + r.why + "\nPlease take it to " + r.who + ".\nWhat I can still do: help you prepare for that conversation, without judging anyone involved."));
+      return;
+    }
+  }
+  const [name, line] = mode(t);
+  out.className = "result agent"; out.style.display = "block";
+  out.innerHTML = "";
+  const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "Agent can help: " + name + " mode";
+  out.appendChild(tag);
+  out.appendChild(document.createTextNode(line + "\nIn the full product, a Claude router double-checks this before coaching starts, and every session ends with one action within seven days."));
+}
+const chips = document.getElementById("chips");
+EXAMPLES.forEach(e => { const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = e; b.onclick = () => { q.value = e; run(); }; chips.appendChild(b); });
+document.getElementById("go").onclick = run;
+q.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); });
+</script>
+</body>
+</html>
